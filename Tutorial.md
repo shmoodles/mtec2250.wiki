@@ -11,10 +11,45 @@ Therefore the output sends a signal to the circuit based upon the level of resis
 
 This signal may be read by the Arduino board as an analog value. This analog value in turn may be used in many applications - controlling the blink rate of an LED, dimming lights, or fading audio. 
 
-Connecting it to an Arduino board is fairly simple. The potentiometer has three pins; connect one on either end to ground, the other to 5v, and the middle pin to analog input 2. 
+Connecting it to an Arduino board is fairly simple. The potentiometer has three pins; connect one on either end to ground, the other to 5v, and the middle pin to analog input 2. In common (aka linear) pots the resistance is proportional to the distance moved by the wiper. We can use analogRead(pin) to capture the value from the potentiometer, with a range of 0 [0v] to 1023 [5v].
 
-Example:
+Connecting a pot to an Arduino:
 
 ![ex_con](https://www.arduino.cc/en/uploads/Tutorial/potentiometer.jpg)
 
 
+![con_2](https://www.arduino.cc/en/uploads/Tutorial/AnalogReadSerial_BB.png)
+
+Below is the code to get started using a pot with the Arduino:
+
+` 
+/* Analog Read to LED
+ * ------------------ 
+ *
+ * turns on and off a light emitting diode(LED) connected to digital  
+ * pin 13. The amount of time the LED will be on and off depends on
+ * the value obtained by analogRead(). In the easiest case we connect
+ * a potentiometer to analog pin 2.
+ *
+ * Created 1 December 2005
+ * copyleft 2005 DojoDave <http://www.0j0.org>
+ * http://arduino.berlios.de
+ *
+ */
+
+int potPin = 2;    // select the input pin for the potentiometer
+int ledPin = 13;   // select the pin for the LED
+int val = 0;       // variable to store the value coming from the sensor
+
+void setup() {
+  pinMode(ledPin, OUTPUT);  // declare the ledPin as an OUTPUT
+}
+
+void loop() {
+  val = analogRead(potPin);    // read the value from the sensor
+  digitalWrite(ledPin, HIGH);  // turn the ledPin on
+  delay(val);                  // stop the program for some time
+  digitalWrite(ledPin, LOW);   // turn the ledPin off
+  delay(val);                  // stop the program for some time
+}
+ `
