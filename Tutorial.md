@@ -22,8 +22,7 @@ Connecting a pot to an Arduino:
 
 Below is the code to get started using a pot with the Arduino:
 
-` 
-/* Analog Read to LED
+`/* Analog Read to LED
  * ------------------ 
  *
  * turns on and off a light emitting diode(LED) connected to digital  
@@ -51,5 +50,4 @@ void loop() {
   delay(val);                  // stop the program for some time
   digitalWrite(ledPin, LOW);   // turn the ledPin off
   delay(val);                  // stop the program for some time
-}
- `
+}`
