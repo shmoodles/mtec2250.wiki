@@ -1,0 +1,41 @@
+# - The Cymatics Sounder -
+
+## Welcome! My project is about sound. 
+Specifically, a subset of sound phenomena called "cymatics." The etymological root of the word stems from the Greek 'cyma' - meaning wave. Cymatics enables one to experience sound waves visibly. By oscillating a surface plate using a speaker which emits a range of frequencies we can demonstrate this phenomena. As the plate vibrates, it does so as a whole and in parts. Using sand or other fine particulate matter dispersed on the surface of the plate, the sand settles on the non-vibrating areas, called 'nodal lines' and forms simple to complex geometric patterns depending on the specific frequency used. 
+
+For my project, I wanted to create a simple cymatics sounder. The apparatus consists of an Arduino UNO, a speaker, a potentiometer(s), a thin metal plate, and sand or salt. In this instance, I used a laptop with Max MSP software to generate a simple sine wave to demonstrate the effect. The potentiometer via the Arduino allows a user to control the frequency range outputted by the speaker, which vibrates the plate and thus forms what are called 'Chaldni figures' (geometric patterns) as the sand/salt settles on the oscillating surface. 
+
+To begin, I acquired all of the necessary items:
+1) Arduino board (I used an Arduino UNO)
+2) Powered speaker w/ amplifier
+3) Potentiometer
+4) Thin metal plate (i.e. aluminum) 
+5) Sand/salt as fine particulate
+6) Wire, solder, soldering iron
+
+![duino](http://i.imgur.com/VpSQgZK.jpg?1)
+
+I began by connecting the potentiometer to an Arduino board, which was fairly simple. The potentiometer has three pins; I connected one on either end to ground, the other to 5v, and the middle pin to an analog input and then smellily soldered the connections securely.
+
+![pot](https://camo.githubusercontent.com/00e363b4d3fd25a6364708ffddd9a9fd9432242c/68747470733a2f2f7777772e61726475696e6f2e63632f656e2f75706c6f6164732f5475746f7269616c2f706f74656e74696f6d657465722e6a7067)
+
+The idea was for the potentiometer to act as a knob which conducts a frequency sweep as it is turned. On the code side of things, I would need:
+
+A constant variable for the analog input pin that the pot is attached to, an integer variable to store the sensor value read from the pot and likewise another integer variable for the output. The sensor value would be calculated by using the analogRead function in conjunction with the pin (A0). Hey! Whats your dysfunction? 
+
+Right... so using this sensor value we would map it to a certain range, which would create the output value, and thus we have our happy little potentiometer outputting correctly, theoretically.
+
+![duino_code_snip](http://i.imgur.com/7jRG93f.jpg)
+
+Oh, and I also need to output the results of said code to a serial port in order to interface with MAX.
+
+To generate sound I decided to go with Max MSP software since it provided a broad range of functions and also because the Arduino UNO hardware does not feature a built in DAC (digital to audio converter), therefore it cannot generate a true sinewave. 
+
+Max MSP wise, I began by outputting a bang every 10 milliseconds using metro reading from the serial connection @ 9600 baud (matched to the 'duino) & used the cycle~ object to generate the wave, of which the default waveform is a cosine wave. I then had to scale the arduino sensor value to an appropriate frequency range (in this case 0-250 going from 25hz to 10,000hz). 
+
+Behold, the max MXP code in all its glory:
+
+![max_code](http://i.imgur.com/ma1La8s.jpg)
+
+This resulted in a satisfactorily satisfying frequency sweep. 
+
