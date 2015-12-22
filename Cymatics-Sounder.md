@@ -56,4 +56,7 @@ I was able to achieve some initial success with patterns appearing on the plate,
 Two other additional features I will be working on are:
 
 1) Implementing a 3D-Printable Housing for the Arduino Board, possibly an enclosure type with hole for pot knob.
-2) Adding an additional potentiometer for added flexibility of control. Introducing an additional signal to create interesting interference patterns is a possibility. 
+2) Adding an additional potentiometer for added flexibility of control. Introducing an additional signal to create interference patterns is intriguing.
+PS) Different mediums can also be explored!
+
+![water](http://i.imgur.com/B6nndZB.png)
