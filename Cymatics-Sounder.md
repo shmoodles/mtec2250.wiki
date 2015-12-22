@@ -3,6 +3,8 @@
 ## Welcome! My project is about sound. 
 Specifically, a subset of sound phenomena called "cymatics." The etymological root of the word stems from the Greek 'cyma' - meaning wave. Cymatics enables one to experience sound waves visibly. By oscillating a surface plate using a speaker which emits a range of frequencies we can demonstrate this phenomena. As the plate vibrates, it does so as a whole and in parts. Using sand or other fine particulate matter dispersed on the surface of the plate, the sand settles on the non-vibrating areas, called 'nodal lines' and forms simple to complex geometric patterns depending on the specific frequency used. 
 
+![cyma_vow](http://www.soulwise.net/99-v-cymatics2.gif)
+
 For my project, I wanted to create a simple cymatics sounder. The apparatus consists of an Arduino UNO, a speaker, a potentiometer(s), a thin metal plate, and sand or salt. In this instance, I used a laptop with Max MSP software to generate a simple sine wave to demonstrate the effect. The potentiometer via the Arduino allows a user to control the frequency range outputted by the speaker, which vibrates the plate and thus forms what are called 'Chaldni figures' (geometric patterns) as the sand/salt settles on the oscillating surface. 
 
 To begin, I acquired all of the necessary items:
@@ -23,17 +25,19 @@ The idea was for the potentiometer to act as a knob which conducts a frequency s
 
 A constant variable for the analog input pin that the pot is attached to, an integer variable to store the sensor value read from the pot and likewise another integer variable for the output. The sensor value would be calculated by using the analogRead function in conjunction with the pin (A0). Hey! Whats your dysfunction? 
 
-Right... so using this sensor value we would map it to a certain range, which would create the output value, and thus we have our happy little potentiometer outputting correctly, theoretically.
+Right... so using this sensor value we would map it to a certain range, which would create the output value, and thus we have our happy little potentiometer outputting correctly, theoretically. Seriously though, the Arduino has an analogRead resolution of 0-1023 and an analogWrite resolution of 0-255. Therefore after correctly mapping, this outputValue (0-250 in my case) is transmitted over serial to MAX (more on this below).
 
 ![duino_code_snip](http://i.imgur.com/7jRG93f.jpg)
 
-Oh, and I also need to output the results of said code to a serial port in order to interface with MAX.
-
 To generate sound I decided to go with Max MSP software since it provided a broad range of functions and also because the Arduino UNO hardware does not feature a built in DAC (digital to audio converter), therefore it cannot generate a true sinewave. 
 
-Max MSP wise, I began by outputting a bang every 10 milliseconds using metro reading from the serial connection @ 9600 baud (matched to the 'duino) & used the cycle~ object to generate the wave, of which the default waveform is a cosine wave. I then had to scale the arduino sensor value to an appropriate frequency range (in this case 0-250 going from 25hz to 10,000hz). 
+Now, as I mentioned above when dealing with Arduino to Max communication, the 'duino is outputting bytes (integer values of 0-250) to MAX, except it is doing it in ASCII. So for example, 15 in ASCII is 49 followed by 53. Each set of numbers is closed out by a carriage return and a line space, the equivalent in ASCII being 13 10. The select object forces the list to be output & cleared whenever it receives a 13 [carriage return] and simultaneously dumps the 10 [line feed].
 
-Behold, the max MXP code in all its glory:
+The rest flows into the zl.group object which groups the values into a list. The list is then converted into the appropriate ASCII characters by the itoa object forming a Max "symbol" which is ultimately parsed into the final integer values that can be read and scaled into the final frequency range. 
+
+So, by outputting a bang every 10 milliseconds using metro reading from the serial connection @ 9600 baud (matched to the 'duino) & using the cycle~ object to generate a wave (of which the default waveform is a cosine wave) we have our software signal. As you can see in the code, it was scaled 0-250 to 25-10,000 (Hz). The range of human hearing is 20 Hz to 20khz, so we can play around with this number to achieve different results.
+
+Here lies the the max MXP code in all its glory:
 
 ![max_code](http://i.imgur.com/ma1La8s.jpg)
 
