@@ -44,4 +44,4 @@ Here lies the the max MXP code in all its glory:
 This resulted in a satisfactorily satisfying frequency sweep. 
 
 Using the speaker pictured below, I was able to achieve some initial success with patterns appearing on the plate, although they were somewhat fuzzy and lacked clear, distinct lines. I did not have the opportunity (yet) to drill and/or bolt the plate on to the disassembled speaker, and I chose not to drive my neighbors crazy by cranking the amplitude to ear-splitting levels. The cause was likely due to less than optimal transfer of vibration between the speaker and the plate, as I refine the project I will be working on improving this aspect. 
-![speaker](http://ecx.images-amazon.com/images/I/81aMVJIw14L._SL1500_.jpg)
+![speaker](http://i.imgur.com/ZuKGQ8J.jpg)
