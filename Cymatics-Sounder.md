@@ -43,5 +43,17 @@ Here lies the the max MXP code in all its glory:
 
 This resulted in a satisfactorily satisfying frequency sweep. 
 
-Using the speaker pictured below, I was able to achieve some initial success with patterns appearing on the plate, although they were somewhat fuzzy and lacked clear, distinct lines. I did not have the opportunity (yet) to drill and/or bolt the plate on to the disassembled speaker, and I chose not to drive my neighbors crazy by cranking the amplitude to ear-splitting levels. The cause was likely due to less than optimal transfer of vibration between the speaker and the plate, as I refine the project I will be working on improving this aspect. 
+Below, the speaker that was ritually used and abused. Features a 200w amplifier.
+
 ![speaker](http://i.imgur.com/ZuKGQ8J.jpg)
+
+I was able to achieve some initial success with patterns appearing on the plate, although they were somewhat fuzzy and lacked clear, distinct lines. The quality of discernible figures with the higher frequencies ranges was dubious, at best. I did not have the opportunity (yet) to drill and/or bolt the plate on to the disassembled speaker, and I chose not to drive my neighbors crazy by cranking the amplitude to ear-splitting levels. The cause was likely due to less than optimal transfer of vibration between the speaker and the plate using clamps, as I refine the project I will be working on improving this aspect. 
+
+![1](http://i.imgur.com/ZyMDHcs.jpg)
+
+![2](http://i.imgur.com/PQPTxpU.jpg)
+
+Two other additional features I will be working on are:
+
+1) Implementing a 3D-Printable Housing for the Arduino Board, possibly an enclosure type with hole for pot knob.
+2) Adding an additional potentiometer for added flexibility of control. Introducing an additional signal to create interesting interference patterns is a possibility. 
